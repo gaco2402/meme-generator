@@ -1,0 +1,53 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210192545
+Username: ELFUENTES\gaspe
+RunAs User: ELFUENTES\gaspe
+Configuration Name: 
+Machine: ELFUENTES (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run-docker.ps1
+Process ID: 28784
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+>>> docker build -t meme-generator .
+ => => extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712                          0.2s
+ => => extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233                          0.0s
+ => [2/6] RUN apt-get update     && apt-get install -y --no-install-recommends fonts-dejavu-core     && rm -rf /v  3.7s
+ => [3/6] WORKDIR /app                                                                                             0.2s
+ => [4/6] COPY requirements.txt .                                                                                  0.2s
+ => [5/6] RUN pip install --no-cache-dir -r requirements.txt                                                       3.4s
+ => [6/6] COPY . .                                                                                                 0.0s
+ => exporting to image                                                                                             1.1s
+ => => exporting layers                                                                                            0.8s
+ => => exporting manifest sha256:7638613d37b7c9a6d6b5592ca5ab5d2629002f1b11b1dea9d10f11e5de9aee3f                  0.0s
+ => => exporting config sha256:b772991b03e6740ed8dd32b561a17aeab33b61ba03261b1716d33a65882872a2                    0.0s
+ => => exporting attestation manifest sha256:939ea6cea1287b9d5926a79bf6ad5594a715dc4ca10e1860b2d7d8b216c6cd39      0.0s
+ => => exporting manifest list sha256:591549e80e6b105068df13e2002ad118b2abbabb65c16bdaf316401d5ffc2eea             0.0s
+ => => naming to docker.io/library/meme-generator:latest                                                           0.0s
+ => => unpacking to docker.io/library/meme-generator:latest                                                        0.2s
+docker : Error response from daemon: No such container: meme-generator
+At C:\Users\gaspe\Documents\sola\sem3\RPO\vaja_meme\run-docker.ps1:8 char:1
++ docker rm -f meme-generator 2>$null | Out-Null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error response ... meme-generator:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+>>> docker run -p 5000:5000 meme-generator   (v ozadju: -d)
+
+
+>>> docker ps
+
+
+Odpri http://localhost:5000
+**********************
+Windows PowerShell transcript end
+End time: 20261210192603
+**********************

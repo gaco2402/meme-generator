@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Generator</title>
+  <style>
+    :root { --bg:#14161a; --card:#1e2127; --text:#f2f2f2; --muted:#9aa0a6; --accent:#ffcc00; --err:#ff6b6b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .badge { display:inline-block; background:#0db7ed22; color:#0db7ed; border:1px solid #0db7ed; border-radius:999px; padding:4px 12px; font-size:.85rem; margin-bottom:20px; }
+    form, .result { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    label { display:block; margin: 12px 0 4px; font-weight: 600; }
+    input[type=text], input[type=file] { width:100%; padding:10px; border-radius:8px; border:1px solid #3a3f47; background:#14161a; color:var(--text); }
+    button { margin-top:18px; padding:12px 24px; border:0; border-radius:8px; background:var(--accent); color:#000; font-weight:700; font-size:1rem; cursor:pointer; }
+    .error { color: var(--err); margin-bottom: 12px; }
+    .result img { max-width:100%; border-radius:8px; display:block; margin: 0 auto 12px; }
+    .result a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>😂 Meme Generator</h1>
+  <p class="sub">Naloži sliko, dodaj zgornji in spodnji napis ter ustvari meme.</p>
+  <span class="badge">🐳 Teče v Docker kontejnerju: {{ container }}</span>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form action="/generate" method="post" enctype="multipart/form-data">
+    <label for="image">Slika</label>
+    <input type="file" id="image" name="image" accept="image/*" required>
+
+    <label for="top_text">Zgornji tekst</label>
+    <input type="text" id="top_text" name="top_text" maxlength="200" placeholder="npr. Ko deploya&#353; v petek" value="{{ top_text or '' }}">
+
+    <label for="bottom_text">Spodnji tekst</label>
+    <input type="text" id="bottom_text" name="bottom_text" maxlength="200" placeholder="npr. in vse deluje" value="{{ bottom_text or '' }}">
+
+    <button type="submit">Ustvari meme</button>
+  </form>
+
+  {% if meme %}
+  <section class="result">
+    <img src="data:image/png;base64,{{ meme }}" alt="Generirani meme">
+    <a download="meme.png" href="data:image/png;base64,{{ meme }}">⬇ Prenesi meme</a>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
